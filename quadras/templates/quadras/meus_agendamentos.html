@@ -1,26 +1,23 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>Meus Agendamentos - IFRN</title>
-</head>
-<body>
+{% extends "quadras/base.html" %}
+
+{% block title %}Meus Agendamentos - IFRN{% endblock %}
+
+{% block content %}
     <h1>Meus Agendamentos</h1>
-    <p>
-        <a href="{% url 'lista_quadras' %}">Quadras</a> |
-        <a href="{% url 'criar_agendamento' %}">Novo Agendamento</a>
-    </p>
 
     <ul>
-        {% for item in agendamentos %}
+        {% for agendamento in agendamentos %}
             <li>
-                <strong>{{ item.quadra.nome }}</strong> — {{ item.data }}
-                ({{ item.hora_inicio }} às {{ item.hora_fim }}) |
-                Finalidade: {{ item.finalidade }} |
-                Status: <strong>{{ item.get_status_display }}</strong>
+                <strong>{{ agendamento.quadra.nome }}</strong> —
+                {{ agendamento.data|date:"d/m/Y" }} das
+                {{ agendamento.hora_inicio|time:"H:i" }} às {{ agendamento.hora_fim|time:"H:i" }}
+                — <strong>{{ agendamento.get_status_display }}</strong>
+                {% if agendamento.finalidade %}
+                    ({{ agendamento.finalidade }})
+                {% endif %}
 
-                {% if item.status != "CANCELADO" %}
-                    <form method="post" action="{% url 'cancelar_agendamento' item.id %}" style="display:inline;">
+                {% if agendamento.status != "CANCELADO" %}
+                    <form method="post" action="{% url 'cancelar_agendamento' agendamento.id %}" style="display:inline; margin-left:8px;">
                         {% csrf_token %}
                         <button type="submit">Cancelar</button>
                     </form>
@@ -30,5 +27,6 @@
             <li>Você ainda não possui agendamentos.</li>
         {% endfor %}
     </ul>
-</body>
-</html>
+
+    <a class="btn" href="{% url 'criar_agendamento' %}">Novo Agendamento</a>
+{% endblock %}

@@ -1,25 +1,9 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>Quadras - IFRN</title>
-</head>
-<body>
-    {% if user.is_authenticated %}
-    <p>Olá, <strong>{{ user.username }}</strong>!</p>
-    <form method="post" action="{% url 'logout' %}" style="display:inline;">
-        {% csrf_token %}
-        <button type="submit">Sair</button>
-    </form>
-{% else %}
-    <p>
-        <a href="{% url 'login' %}">Entrar</a> |
-        <a href="{% url 'cadastro' %}">Criar conta</a>
-    </p>
-{% endif %}
-    <h1>Quadras Disponíveis</h1>
-    <p><a href="{% url 'criar_agendamento' %}">Solicitar Agendamento</a></p>
+{% extends "quadras/base.html" %}
 
+{% block title %}Quadras - IFRN{% endblock %}
+
+{% block content %}
+    <h1>Quadras Disponíveis</h1>
     <ul>
         {% for quadra in quadras %}
             <li>
@@ -27,22 +11,23 @@
                 (Capacidade: {{ quadra.capacidade }})
             </li>
         {% empty %}
-            <li>Nenhuma quadra cadastrada no momento.</li>
+            <li>Nenhuma quadra ativa cadastrada.</li>
         {% endfor %}
     </ul>
 
+    <a class="btn" href="{% url 'criar_agendamento' %}">Solicitar Agendamento</a>
+
     <h2>Horários Já Reservados</h2>
-<ul>
-    {% for reserva in agendamentos_reservados %}
-        <li>
-            <strong>{{ reserva.quadra.nome }}</strong> —
-            {{ reserva.data|date:"d/m/Y" }} das
-            {{ reserva.hora_inicio|time:"H:i" }} às {{ reserva.hora_fim|time:"H:i" }}
-            ({{ reserva.get_status_display }})
-        </li>
-    {% empty %}
-        <li>Nenhum horário reservado a partir de hoje.</li>
-    {% endfor %}
-</ul>
-</body>
-</html>
+    <ul>
+        {% for reserva in agendamentos_reservados %}
+            <li>
+                <strong>{{ reserva.quadra.nome }}</strong> —
+                {{ reserva.data|date:"d/m/Y" }} das
+                {{ reserva.hora_inicio|time:"H:i" }} às {{ reserva.hora_fim|time:"H:i" }}
+                ({{ reserva.get_status_display }})
+            </li>
+        {% empty %}
+            <li>Nenhum horário reservado a partir de hoje.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

@@ -1,17 +1,29 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>Agendar Quadra - IFRN</title>
-</head>
-<body>
+{% extends "quadras/base.html" %}
+
+{% block title %}Solicitar Agendamento - IFRN{% endblock %}
+
+{% block content %}
     <h1>Solicitar Agendamento</h1>
-    <p><a href="{% url 'lista_quadras' %}">Voltar para Quadras</a></p>
 
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
         <button type="submit">Salvar Agendamento</button>
     </form>
-</body>
-</html>
+
+    {% if agendamentos_reservados is not None %}
+        <h2>Horários Já Reservados</h2>
+        <ul>
+            {% for reserva in agendamentos_reservados %}
+                <li>
+                    <strong>{{ reserva.quadra.nome }}</strong> —
+                    {{ reserva.data|date:"d/m/Y" }} das
+                    {{ reserva.hora_inicio|time:"H:i" }} às {{ reserva.hora_fim|time:"H:i" }}
+                    ({{ reserva.get_status_display }})
+                </li>
+            {% empty %}
+                <li>Nenhum horário reservado a partir de hoje.</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endblock %}

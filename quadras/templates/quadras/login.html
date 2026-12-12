@@ -1,16 +1,15 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>Entrar - Sistema de Quadras IFRN</title>
-</head>
-<body>
+{% extends "quadras/base.html" %}
+
+{% block title %}Entrar - IFRN{% endblock %}
+
+{% block content %}
     <h1>Entrar</h1>
+
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
         <button type="submit">Entrar</button>
     </form>
+
     <p>Ainda não tem conta? <a href="{% url 'cadastro' %}">Cadastre-se aqui</a></p>
-</body>
-</html>
+{% endblock %}
