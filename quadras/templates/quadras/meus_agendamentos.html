@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Meus Agendamentos - IFRN</title>
+</head>
+<body>
+    <h1>Meus Agendamentos</h1>
+    <p>
+        <a href="{% url 'lista_quadras' %}">Quadras</a> |
+        <a href="{% url 'criar_agendamento' %}">Novo Agendamento</a>
+    </p>
+
+    <ul>
+        {% for item in agendamentos %}
+            <li>
+                <strong>{{ item.quadra.nome }}</strong> — {{ item.data }}
+                ({{ item.hora_inicio }} às {{ item.hora_fim }}) |
+                Finalidade: {{ item.finalidade }} |
+                Status: <strong>{{ item.get_status_display }}</strong>
+
+                {% if item.status != "CANCELADO" %}
+                    <form method="post" action="{% url 'cancelar_agendamento' item.id %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit">Cancelar</button>
+                    </form>
+                {% endif %}
+            </li>
+        {% empty %}
+            <li>Você ainda não possui agendamentos.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

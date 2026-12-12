@@ -1,6 +1,6 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
-from .models import Quadra
+from .models import Quadra, Agendamento
 from .forms import AgendamentoForm
 
 
@@ -17,8 +17,23 @@ def criar_agendamento(request):
             agendamento = form.save(commit=False)
             agendamento.usuario = request.user
             agendamento.save()
-            return redirect("lista_quadras")
+            return redirect("meus_agendamentos")
     else:
         form = AgendamentoForm()
 
-    return render(request, "quadras/agendar.html", {"form": form})     
+    return render(request, "quadras/agendar.html", {"form": form})
+
+
+@login_required
+def meus_agendamentos(request):
+    agendamentos = Agendamento.objects.filter(usuario=request.user)
+    return render(request, "quadras/meus_agendamentos.html", {"agendamentos": agendamentos})
+
+
+@login_required
+def cancelar_agendamento(request, agendamento_id):
+    agendamento = get_object_or_404(Agendamento, id=agendamento_id, usuario=request.user)
+    if request.method == "POST":
+        agendamento.status = "CANCELADO"
+        agendamento.save()
+    return redirect("meus_agendamentos")
