@@ -2,9 +2,9 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login
+from django.utils import timezone
 from .models import Quadra, Agendamento
 from .forms import AgendamentoForm
-
 
 def cadastro(request):
     if request.method == "POST":
@@ -20,8 +20,19 @@ def cadastro(request):
 
 def lista_quadras(request):
     quadras = Quadra.objects.filter(ativa=True)
-    return render(request, "quadras/lista_quadras.html", {"quadras": quadras})
+    hoje = timezone.localdate()
+    agendamentos_reservados = Agendamento.objects.filter(
+        data__gte=hoje
+    ).exclude(status="CANCELADO").select_related("quadra", "usuario")
 
+    return render(
+        request,
+        "quadras/lista_quadras.html",
+        {
+            "quadras": quadras,
+            "agendamentos_reservados": agendamentos_reservados,
+        },
+    )
 
 @login_required
 def criar_agendamento(request):

@@ -30,5 +30,19 @@
             <li>Nenhuma quadra cadastrada no momento.</li>
         {% endfor %}
     </ul>
+
+    <h2>Horários Já Reservados</h2>
+<ul>
+    {% for reserva in agendamentos_reservados %}
+        <li>
+            <strong>{{ reserva.quadra.nome }}</strong> —
+            {{ reserva.data|date:"d/m/Y" }} das
+            {{ reserva.hora_inicio|time:"H:i" }} às {{ reserva.hora_fim|time:"H:i" }}
+            ({{ reserva.get_status_display }})
+        </li>
+    {% empty %}
+        <li>Nenhum horário reservado a partir de hoje.</li>
+    {% endfor %}
+</ul>
 </body>
 </html>
