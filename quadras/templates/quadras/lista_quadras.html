@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Quadras - IFRN</title>
+</head>
+<body>
+    <h1>Quadras Disponíveis</h1>
+    <p><a href="{% url 'criar_agendamento' %}">Solicitar Agendamento</a></p>
+
+    <ul>
+        {% for quadra in quadras %}
+            <li>
+                <strong>{{ quadra.nome }}</strong> — {{ quadra.tipo_esporte }}
+                (Capacidade: {{ quadra.capacidade }})
+            </li>
+        {% empty %}
+            <li>Nenhuma quadra cadastrada no momento.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

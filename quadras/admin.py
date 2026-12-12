@@ -1,3 +1,6 @@
 from django.contrib import admin
 
-# Register your models here.
+from .models import Quadra, Agendamento
+
+admin.site.register(Quadra)
+admin.site.register(Agendamento)

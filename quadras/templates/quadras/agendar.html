@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Agendar Quadra - IFRN</title>
+</head>
+<body>
+    <h1>Solicitar Agendamento</h1>
+    <p><a href="{% url 'lista_quadras' %}">Voltar para Quadras</a></p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Salvar Agendamento</button>
+    </form>
+</body>
+</html>
