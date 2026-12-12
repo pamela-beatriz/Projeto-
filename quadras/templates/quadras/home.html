@@ -1,0 +1,29 @@
+{% extends "quadras/base.html" %}
+
+{% block title %}Início - Quadras IFRN{% endblock %}
+
+{% block content %}
+    <h1>Sistema de Agendamento de Quadras — IFRN</h1>
+    <p>
+        Consulte as quadras disponíveis, veja os horários já reservados e solicite seu agendamento de forma simples e rápida.
+    </p>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 28px 0;">
+        <a class="btn" href="{% url 'lista_quadras' %}">Ver Quadras</a>
+        <a class="btn" href="{% url 'criar_agendamento' %}">Solicitar Agendamento</a>
+        <a class="btn" href="{% url 'meus_agendamentos' %}">Meus Agendamentos</a>
+    </div>
+
+    <h2>Como Funciona</h2>
+    <ul>
+        <li>
+            <span><strong>1. Escolha a quadra:</strong> veja as quadras ativas e seus esportes disponíveis.</span>
+        </li>
+        <li>
+            <span><strong>2. Confira os horários:</strong> evite conflitos olhando as reservas já marcadas.</span>
+        </li>
+        <li>
+            <span><strong>3. Acompanhe suas reservas:</strong> consulte ou cancele seus agendamentos quando precisar.</span>
+        </li>
+    </ul>
+{% endblock %}

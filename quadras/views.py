@@ -62,3 +62,6 @@ def cancelar_agendamento(request, agendamento_id):
         agendamento.status = "CANCELADO"
         agendamento.save()
     return redirect("meus_agendamentos")
+
+def home(request):
+    return render(request, "quadras/home.html")
