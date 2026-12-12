@@ -5,6 +5,18 @@
     <title>Quadras - IFRN</title>
 </head>
 <body>
+    {% if user.is_authenticated %}
+    <p>Olá, <strong>{{ user.username }}</strong>!</p>
+    <form method="post" action="{% url 'logout' %}" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit">Sair</button>
+    </form>
+{% else %}
+    <p>
+        <a href="{% url 'login' %}">Entrar</a> |
+        <a href="{% url 'cadastro' %}">Criar conta</a>
+    </p>
+{% endif %}
     <h1>Quadras Disponíveis</h1>
     <p><a href="{% url 'criar_agendamento' %}">Solicitar Agendamento</a></p>
 

@@ -1,7 +1,21 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth import login
 from .models import Quadra, Agendamento
 from .forms import AgendamentoForm
+
+
+def cadastro(request):
+    if request.method == "POST":
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            usuario = form.save()
+            login(request, usuario)
+            return redirect("lista_quadras")
+    else:
+        form = UserCreationForm()
+    return render(request, "quadras/cadastro.html", {"form": form})
 
 
 def lista_quadras(request):
