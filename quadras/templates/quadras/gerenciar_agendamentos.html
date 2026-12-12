@@ -1,0 +1,41 @@
+{% extends "quadras/base.html" %}
+
+{% block title %}Gerenciar Reservas - Quadras IFRN{% endblock %}
+
+{% block content %}
+    <h1>Gerenciar Reservas (Educação Física)</h1>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;">
+    <a class="btn" href="{% url 'gerenciar_agendamentos' %}">Todos</a>
+    <a class="btn" href="{% url 'gerenciar_agendamentos' %}?status=PENDENTE">Pendentes</a>
+    <a class="btn" href="{% url 'gerenciar_agendamentos' %}?status=APROVADO">Aprovados</a>
+    <a class="btn" href="{% url 'gerenciar_agendamentos' %}?status=RECUSADO">Recusados</a>
+</div>
+
+    <ul>
+        {% for agendamento in agendamentos %}
+            <li>
+                <div>
+                    <strong>{{ agendamento.quadra.nome }}</strong> —
+                    {{ agendamento.data|date:"d/m/Y" }} das
+                    {{ agendamento.hora_inicio|time:"H:i" }} às {{ agendamento.hora_fim|time:"H:i" }}
+                    — Usuário: <strong>{{ agendamento.usuario.username }}</strong>
+                    — Status: <strong>{{ agendamento.get_status_display }}</strong>
+                </div>
+
+                <div style="display: flex; gap: 8px;">
+                    <form method="post" action="{% url 'alterar_status_agendamento' agendamento.id 'aprovar' %}" style="display:inline; margin:0;">
+                        {% csrf_token %}
+                        <button type="submit">Aprovar</button>
+                    </form>
+                    <form method="post" action="{% url 'alterar_status_agendamento' agendamento.id 'recusar' %}" style="display:inline; margin:0;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-danger">Recusar</button>
+                    </form>
+                </div>
+            </li>
+        {% empty %}
+            <li>Nenhum agendamento cadastrado para gerenciar.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
